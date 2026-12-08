@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Daily Task</title>
+<meta name="theme-color" content="#1f6f78" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Daily Task" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen" class="login-screen">
+  <div class="login-card">
+    <h1>Daily Task</h1>
+    <p class="muted">Anmelden mit deiner Email</p>
+    <input id="login-email" type="email" placeholder="Email" autocomplete="username" />
+    <input id="login-password" type="password" placeholder="Passwort" autocomplete="current-password" />
+    <button id="login-btn" class="btn primary">Anmelden</button>
+    <button id="reset-btn" class="btn link">Passwort vergessen?</button>
+    <p id="login-error" class="error"></p>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app-screen" class="app-screen" hidden>
+  <header class="topbar">
+    <h1 id="topbar-title">Daily Task</h1>
+    <button id="logout-btn" class="icon-btn" title="Abmelden">⏻</button>
+  </header>
+
+  <main id="views">
+    <!-- HEUTE -->
+    <section id="view-heute" class="view">
+      <div class="day-nav">
+        <button id="day-prev" class="icon-btn">‹</button>
+        <div id="day-label" class="day-label">Heute</div>
+        <button id="day-next" class="icon-btn">›</button>
+      </div>
+      <div id="day-list" class="list"></div>
+      <div class="fab-row">
+        <button id="add-extra-btn" class="btn small">+ Aufgabe für diesen Tag</button>
+        <button id="add-termin-btn" class="btn small">+ Termin</button>
+      </div>
+    </section>
+
+    <!-- WOCHE -->
+    <section id="view-woche" class="view" hidden>
+      <div class="day-nav">
+        <button id="week-prev" class="icon-btn">‹</button>
+        <div id="week-label" class="day-label">Woche</div>
+        <button id="week-next" class="icon-btn">›</button>
+      </div>
+      <div id="week-grid" class="week-grid"></div>
+    </section>
+
+    <!-- VORLAGEN -->
+    <section id="view-vorlagen" class="view" hidden>
+      <div class="section-head">
+        <h2>Wiederkehrende Vorlagen</h2>
+        <button id="add-template-btn" class="btn small">+ Neu</button>
+      </div>
+      <div id="template-list" class="list"></div>
+    </section>
+
+    <!-- RUECKBLICK -->
+    <section id="view-rueckblick" class="view" hidden>
+      <div class="day-nav">
+        <button id="review-prev" class="icon-btn">‹</button>
+        <div id="review-label" class="day-label">Woche</div>
+        <button id="review-next" class="icon-btn">›</button>
+      </div>
+      <div id="review-summary" class="review-summary"></div>
+      <div id="review-list" class="list"></div>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <button class="tab-btn active" data-view="heute">Heute</button>
+    <button class="tab-btn" data-view="woche">Woche</button>
+    <button class="tab-btn" data-view="vorlagen">Vorlagen</button>
+    <button class="tab-btn" data-view="rueckblick">Rückblick</button>
+  </nav>
+</div>
+
+<!-- MODAL: generic -->
+<div id="modal-overlay" class="modal-overlay" hidden>
+  <div id="modal-box" class="modal-box"></div>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
