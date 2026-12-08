@@ -236,3 +236,12 @@ input, select {
   width: 28px; height: 28px; border-radius: 50%; cursor: pointer; border: 2px solid transparent;
 }
 .color-option.selected { border-color: var(--text); }
+
+/* ---------- Visibility ---------- */
+/* .login-screen/.app-screen set their own `display`, which would otherwise
+   override the browser's default [hidden] rule (author styles always win
+   over the UA stylesheet at equal specificity). Force it back off here. */
+.login-screen[hidden],
+.app-screen[hidden] {
+  display: none;
+}
