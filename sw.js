@@ -1,36 +1,20 @@
-const CACHE_NAME = "daily-task-shell-v1";
-const SHELL_FILES = [
-  "./",
-  "index.html",
-  "css/style.css",
-  "js/app.js",
-  "js/db.js",
-  "js/date-utils.js",
-  "js/firebase-config.js",
-  "manifest.json",
-  "icons/icon-192.png",
-  "icons/icon-512.png",
-];
-
-self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_FILES)));
+// Kill-switch: the previous version of this file cached the app shell
+// cache-first, which meant updates (like bugfixes) never reached phones
+// that had already loaded the app once. This version removes that cache,
+// unregisters itself, and reloads any open tab so everything goes back
+// to loading fresh from the network.
+self.addEventListener("install", () => {
   self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
-  );
-  self.clients.claim();
-});
-
-self.addEventListener("fetch", (event) => {
-  const url = new URL(event.request.url);
-  // Nur eigene Shell-Dateien aus dem Cache bedienen, alles andere (Firebase etc.) normal durchlassen.
-  if (url.origin !== self.location.origin) return;
-  event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    (async () => {
+      const keys = await caches.keys();
+      await Promise.all(keys.map((k) => caches.delete(k)));
+      await self.registration.unregister();
+      const clientsList = await self.clients.matchAll({ type: "window" });
+      clientsList.forEach((client) => client.navigate(client.url));
+    })()
   );
 });
