@@ -242,6 +242,8 @@ input, select {
    override the browser's default [hidden] rule (author styles always win
    over the UA stylesheet at equal specificity). Force it back off here. */
 .login-screen[hidden],
-.app-screen[hidden] {
+.app-screen[hidden],
+.view[hidden],
+.modal-overlay[hidden] {
   display: none;
 }
